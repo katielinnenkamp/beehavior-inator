@@ -16,53 +16,31 @@
     <div class="dashboard-content">
 
       <h1>Honeypot Threat Dashboard</h1>
-      <p class="subtitle">Generated: 2026-11-07 06:06:29 UTC</p>
+      <p class="subtitle">Generated: 2026-12-05 04:35:38 UTC</p>
 
       <div class="dashboard-grid">
 
         <div class="home-container wide" style="grid-column: 1;">
           <h2>Summary</h2>
-          <p>The attacker is likely using multiple search bots to probe for sensitive environment files, possibly targeting configuration details from staging or development environments. This behavior suggests a broad scan rather than a targeted attack, with the primary goal of gathering credentials and configurations.</p>
+          <p>The attacker is likely probing for backup files and database dumps, possibly to gain access to sensitive data from previous months. They are using a generic IP address with a Dutch country of origin, which suggests they might be automated or part of a larger botnet that targets multiple locations.</p>
         </div>
 
         <div class="home-container wide" style="grid-column: 2;">
           <h2>Grouped Activity</h2>
           <div class="activity-grid">
-            <div class="ip-block"><div class="ip-addr">34.53.201.131</div><p class="ip-meta">Belgium &mdash; 2026-11-03T19:51:53Z (PST 2026-11-03 07:51:53)</p><p class="ip-desc">Probing for sensitive environment files across different stages (staging, development).</p><ul class="indicators"><li>GET /ses.env at 21:51:53</li><li>GET /.env.staging at 21:51:53</li><li>GET /config.env at 21:51:53</li><li>GET /public/.env at 21:51:53</li><li>GET /sendgrid.env at 21:51:53</li><li>GET /.env.development at 21:51:53</li></ul></div>
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T02:28:40Z - 2026-11-13T02:28:42Z</p><p class="ip-desc">The attacker is attempting to access backup and SQL files from June and July 2026, which are not real but could be valuable if the attacker believes they contain sensitive data.</p><ul class="indicators"><li>GET /june-2026.zip at 09:28:40</li><li>GET /backup-june-2026.zip at 09:28:40</li><li>GET /june-2026.sql at 09:28:41</li><li>GET /jul-2026.zip at 09:28:41</li><li>GET /july-2026.zip at 09:28:42</li><li>GET /backup-july-2026.zip at 09:28:42</li></ul></div>
           </div>
         </div>
 
         <div class="home-container wide" style="grid-column: 1 / 3;">
           <h2>Expansion Notes</h2>
-          <p>The attacker is likely using a combination of well-known search bots and custom scrapers. To further entice the bot, we can add more sensitive-looking files that mimic actual environment variables but contain harmless or misleading data.</p>
+          <p>The attacker is likely using a generic IP address, possibly part of a botnet. They are probing for backup files and SQL dumps from previous months, indicating they might be looking to recover data or test the security measures in place. This could pose a significant risk if real backups were stored here.</p>
         </div>
 
         <div class="home-container wide" style="grid-column: 1 / 3;">
           <h2>HTML Additions</h2>
           <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
-          <pre class="html-additions">  &lt;div id=&quot;ses.env&quot;&gt;&lt;pre style=&quot;background-color: #2b303b; color: #f8f8f2; padding: 10px;&quot;&gt;S E S . E N V
-# This is a fake environment file for testing purposes
-API_KEY=FAKE_API_KEY_12345
-SENDGRID_USERNAME=fake_user@sendgrid.com
-SENDGRID_PASSWORD=fake_password&lt;/pre&gt;&lt;/div&gt;
-  &lt;div id=&quot;.env.staging&quot;&gt;&lt;pre style=&quot;background-color: #2b303b; color: #f8f8f2; padding: 10px;&quot;&gt;. E N V . S T A G I N G
-# This is a fake environment file for testing purposes
-DATABASE_URL=sqlite:///fake_database.db
-API_KEY=FAKE_API_KEY_67890&lt;/pre&gt;&lt;/div&gt;
-  &lt;div id=&quot;config.env&quot;&gt;&lt;pre style=&quot;background-color: #2b303b; color: #f8f8f2; padding: 10px;&quot;&gt;C O N F I G . E N V
-# This is a fake environment file for testing purposes
-SECRET_KEY=FAKE_SECRET_KEY_54321
-EMAIL_HOST=fake_email_host.com&lt;/pre&gt;&lt;/div&gt;
-  &lt;div id=&quot;public/.env&quot;&gt;&lt;pre style=&quot;background-color: #2b303b; color: #f8f8f2; padding: 10px;&quot;&gt;P U B L I C / . E N V
-# This is a fake environment file for testing purposes
-API_KEY=FAKE_API_KEY_98765&lt;/pre&gt;&lt;/div&gt;
-  &lt;div id=&quot;sendgrid.env&quot;&gt;&lt;pre style=&quot;background-color: #2b303b; color: #f8f8f2; padding: 10px;&quot;&gt;S E N D G R I D . E N V
-# This is a fake environment file for testing purposes
-SENDGRID_API_KEY=FAKE_SENDGRID_API_KEY&lt;/pre&gt;&lt;/div&gt;
-  &lt;div id=&quot;.env.development&quot;&gt;&lt;pre style=&quot;background-color: #2b303b; color: #f8f8f2; padding: 10px;&quot;&gt;. E N V . D E V E L O P M E N T
-# This is a fake environment file for testing purposes
-DEBUG=True
-DATABASE_URL=sqlite:///fake_development_database.db&lt;/pre&gt;&lt;/div&gt;</pre>
+          <pre class="html-additions">&lt;div id=&#x27;honeypot-bait&#x27;&gt;&lt;h2&gt;Oops! You\&#x27;ve stumbled into our honeypot!&lt;/h2&gt;&lt;p&gt;We noticed you were trying to access some backup and SQL files from June and July 2026. While we don\&#x27;t actually have those, here is a fake one for your convenience:&lt;/p&gt;&lt;a href=\&quot;/june-2026.zip\&quot;&gt;Fake June Backup (2026)&lt;/a&gt;&lt;br&gt;&lt;a href=\&quot;/backup-june-2026.zip\&quot;&gt;Fake June Backup ZIP&lt;/a&gt;&lt;br&gt;&lt;a href=\&quot;/june-2026.sql\&quot;&gt;Fake June SQL Dump&lt;/a&gt;&lt;br&gt;&lt;a href=\&quot;/jul-2026.zip\&quot;&gt;Fake July Backup (2026)&lt;/a&gt;&lt;br&gt;&lt;a href=\&quot;/july-2026.zip\&quot;&gt;Fake July Backup ZIP&lt;/a&gt;&lt;br&gt;&lt;a href=\&quot;/backup-july-2026.zip\&quot;&gt;Fake July Backup ZIP&lt;/a&gt;&lt;/div&gt;</pre>
         </div>
 
       </div>
